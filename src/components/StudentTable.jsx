@@ -1,7 +1,7 @@
 import React from 'react';
 import { MoreHorizontal, Edit2, Trash2, Mail, Phone, Plus } from 'lucide-react';
 
-const StudentTable = ({ students, onAddClick }) => {
+const StudentTable = ({ students, onAddClick, onDelete }) => {
 
     const getStatusColor = (status) => {
         switch (status) {
@@ -73,7 +73,9 @@ const StudentTable = ({ students, onAddClick }) => {
                                         <button className="p-2 hover:bg-white/10 rounded-lg text-gray-400 hover:text-white transition-colors">
                                             <Edit2 size={16} />
                                         </button>
-                                        <button className="p-2 hover:bg-white/10 rounded-lg text-red-400 hover:text-red-300 transition-colors">
+                                        <button
+                                            onClick={() => onDelete(student.id)}
+                                            className="p-2 hover:bg-white/10 rounded-lg text-red-400 hover:text-red-300 transition-colors">
                                             <Trash2 size={16} />
                                         </button>
                                         <button className="p-2 hover:bg-white/10 rounded-lg text-gray-400 hover:text-white transition-colors">

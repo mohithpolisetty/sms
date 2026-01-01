@@ -1,13 +1,13 @@
 import React from 'react';
 import { Home, Users, BookOpen, Settings, LogOut, GraduationCap } from 'lucide-react';
 
-const Sidebar = () => {
+const Sidebar = ({ activeTab, onTabChange }) => {
     const menuItems = [
-        { icon: Home, label: 'Dashboard', active: true },
-        { icon: Users, label: 'Students', active: false },
-        { icon: BookOpen, label: 'Courses', active: false },
-        { icon: GraduationCap, label: 'Exams', active: false },
-        { icon: Settings, label: 'Settings', active: false },
+        { id: 'dashboard', icon: Home, label: 'Dashboard' },
+        { id: 'students', icon: Users, label: 'Students' },
+        { id: 'courses', icon: BookOpen, label: 'Courses' },
+        { id: 'exams', icon: GraduationCap, label: 'Exams' },
+        { id: 'settings', icon: Settings, label: 'Settings' },
     ];
 
     return (
@@ -22,19 +22,20 @@ const Sidebar = () => {
             </div>
 
             <nav className="flex-1 space-y-2">
-                {menuItems.map((item, index) => (
+                {menuItems.map((item) => (
                     <button
-                        key={index}
-                        className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 group ${item.active
-                                ? 'bg-gradient-to-r from-violet-600 to-indigo-600 shadow-lg shadow-indigo-500/30'
-                                : 'hover:bg-white/10'
+                        key={item.id}
+                        onClick={() => onTabChange(item.id)}
+                        className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 group ${activeTab === item.id
+                            ? 'bg-gradient-to-r from-violet-600 to-indigo-600 shadow-lg shadow-indigo-500/30'
+                            : 'hover:bg-white/10'
                             }`}
                     >
                         <item.icon
                             size={20}
-                            className={`${item.active ? 'text-white' : 'text-gray-400 group-hover:text-white'}`}
+                            className={`${activeTab === item.id ? 'text-white' : 'text-gray-400 group-hover:text-white'}`}
                         />
-                        <span className={`${item.active ? 'font-medium' : 'text-gray-400 group-hover:text-white'}`}>
+                        <span className={`${activeTab === item.id ? 'font-medium' : 'text-gray-400 group-hover:text-white'}`}>
                             {item.label}
                         </span>
                     </button>
